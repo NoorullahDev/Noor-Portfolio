@@ -159,26 +159,13 @@ p{margin:0}
 .contact-label{color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .contact-note{margin-top:18px;color:var(--muted);font-size:.9rem}
 .site-footer{border-top:1px solid var(--line);background:#F8F7FF;color:var(--muted);font-size:.88rem;padding:48px 0 30px}
-.footer-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px}
-.footer-name{display:inline-block;color:var(--ink);font-size:1.08rem;font-weight:750;text-decoration:none}
-.footer-tagline{margin-top:5px;color:var(--muted);font-size:.82rem;line-height:1.5}
-.footer-degree,.footer-school{white-space:nowrap}
-.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
-.footer-links a{color:var(--body);font-size:.84rem;font-weight:600;text-decoration:none;transition:color .2s ease}
-.footer-links a:hover{color:var(--blue)}
-.footer-bottom{position:relative;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--line);margin-top:30px;padding:22px 112px 0}
+.footer-bottom{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .footer-copy{margin:0;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.6}
-.footer-top{position:absolute;right:0;bottom:0;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.76rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:color .2s ease,border-color .2s ease,transform .2s ease}
+.footer-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.76rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:color .2s ease,border-color .2s ease,transform .2s ease}
 .footer-top:hover{color:var(--blue);border-color:rgba(37,99,235,.28);transform:translateY(-1px)}
-@media(max-width:900px){
-  .footer-grid{grid-template-columns:1fr;justify-items:center;gap:24px;text-align:center}
-  .footer-brand{text-align:center}
-}
 @media(max-width:620px){
   .site-footer{padding:40px 0 28px}
-  .footer-bottom{margin-top:26px;padding:18px 0 54px}
   .footer-copy{font-size:.75rem}
-  .footer-top{bottom:0}
 }
 @media(max-width:900px){
   .header-inner{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 0}
@@ -753,19 +740,6 @@ body{overflow-x:clip}
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="footer-name" href="#top">Noor Ullah</a>
-        <p class="footer-tagline"><span class="footer-degree">BS Artificial Intelligence</span> <span class="footer-school">(Ongoing), UCSIT Swat</span></p>
-      </div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#top">Home</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
     <div class="footer-bottom">
       <p class="footer-copy">© 2026 Noor Ullah · AI · Automation · Agents · Software</p>
       <a class="footer-top" href="#" aria-label="Back to top"><span aria-hidden="true">↑</span> Back to top</a>
