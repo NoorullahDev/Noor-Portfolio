@@ -63,12 +63,20 @@ p{margin:0}
 .mobile-menu a{padding:12px 0;border-bottom:1px solid var(--line);color:var(--body);font-weight:600;text-decoration:none}
 .mobile-menu a:last-child{border-bottom:0}
 .hero{padding:74px 0 84px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:64px;align-items:center}
-.role-line{color:var(--ink);font-weight:650;font-size:1.05rem;margin-top:16px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);column-gap:64px;row-gap:0;align-items:start}
+.hero-grid>h1{grid-column:1;grid-row:1}
+.hero-grid>.portrait-zone{grid-column:2;grid-row:1 / span 5;align-self:center}
+.hero-grid>.role-line{grid-column:1;grid-row:2}
+.hero-grid>.intro-primary{grid-column:1;grid-row:3}
+.hero-grid>.intro-build{grid-column:1;grid-row:4}
+.hero-grid>.hero-actions{grid-column:1;grid-row:5}
+.role-line{display:flex;align-items:center;height:2.2em;color:var(--ink);font-weight:650;font-size:1.05rem;margin-top:16px;white-space:nowrap}
+.role-swap{display:inline-block;opacity:1;transition:opacity .3s ease}
+.role-swap.is-changing{opacity:0}
 .intro{margin-top:20px;max-width:650px;font-size:1.05rem}
+.intro-build{margin-top:8px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-facts{margin-top:28px;display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
-.hero-facts span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#CBD5E1;margin-right:9px;vertical-align:middle}
+.section-cue{color:var(--muted);font-size:.85rem;margin-bottom:12px}
 .portrait{width:min(360px,100%);margin:0 0 0 auto;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
 .portrait img{width:100%;border-radius:12px;aspect-ratio:1199/1312;object-fit:cover;object-position:50% 18%}
 .scroll-cue{margin-top:54px;color:var(--muted);font-size:.85rem}
@@ -147,14 +155,13 @@ p{margin:0}
 .degree-label{color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .degree{font-size:1.55rem;margin-top:10px}
 .university{margin-top:8px}
-.semester{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--body);font-size:.84rem;background:#fff}
 .direction{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .direction-list{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .direction-list li{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:650}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px}
-.contact-card{display:block;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);text-decoration:none}
-.contact-label{color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.contact-value{display:block;margin-top:8px;color:var(--ink);font-weight:650;word-break:break-word}
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:680px}
+.contact-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.contact-card svg{width:34px;height:34px;color:var(--blue)}
+.contact-label{color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .contact-note{margin-top:18px;color:var(--muted);font-size:.9rem}
 .site-footer{border-top:1px solid var(--line);padding:28px 0 36px;background:#fff;color:var(--muted);font-size:.88rem}
 .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -165,8 +172,11 @@ p{margin:0}
   .menu-button{display:inline-flex;align-items:center;justify-content:center}
   .hero,.section{padding:64px 0}
   .hero-grid,.about-layout,.experience-grid,.automation-grid,.direction{grid-template-columns:1fr}
+  .hero-grid>h1,.hero-grid>.portrait-zone,.hero-grid>.role-line,.hero-grid>.intro-primary,.hero-grid>.intro-build,.hero-grid>.hero-actions{grid-column:1;grid-row:auto}
+  .portrait-zone{margin-top:20px}
   .portrait{margin-left:0}
-  .build-list,.skill-groups,.project-grid,.contact-grid{grid-template-columns:1fr}
+  .build-list,.skill-groups,.project-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .build-item:first-child,.skill-group:first-child,.project.featured{grid-column:auto}
   .agent-steps{grid-template-columns:1fr 1fr}
 }
@@ -328,22 +338,7 @@ body{overflow-x:clip}
 <main id="top">
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Portfolio · 2026</p>
-      <h1>Hello, I'm <span class="accent">Noor</span> Ullah</h1>
-      <p class="role-line"><b id="typer">AI Engineer</b><span id="roleRest"> · Software Developer · Automation Builder</span><span class="cursor" aria-hidden="true"></span></p>
-      <p class="intro">I'm a BS Artificial Intelligence student at UCSIT Swat (Kabal), currently in my 5th semester. Alongside my degree, I build practical software — AI agents, automation tools, and business applications.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">View Projects</a>
-        <a class="button" href="#contact">Contact Me</a>
-      </div>
-      <div class="hero-facts">
-        <span>UCSIT Swat (Kabal)</span>
-        <span>5th semester</span>
-        <span>Based in Swat, Pakistan</span>
-      </div>
-      <p class="scroll-cue"><a href="#work">Selected work below.</a></p>
-    </div>
+    <h1>Hello, I'm <span class="accent">Noor</span> Ullah</h1>
         <div class="portrait-zone">
           <div class="portrait-float">
             <div class="portrait-frame" id="portraitFrame">
@@ -361,6 +356,13 @@ body{overflow-x:clip}
             </div>
           </div>
         </div>
+    <p class="role-line" aria-live="polite"><span class="role-swap" id="roleText">AI Engineer</span><span class="cursor" aria-hidden="true"></span></p>
+    <p class="intro intro-primary">I'm a BS Artificial Intelligence student at UCSIT Swat (Kabal).</p>
+    <p class="intro intro-build">Alongside my degree, I build practical software — AI agents, automation tools, and business applications.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#projects">View Projects</a>
+      <a class="button" href="#contact">Contact Me</a>
+    </div>
   </div>
 </section>
 
@@ -373,29 +375,24 @@ body{overflow-x:clip}
     </div>
     <div class="build-list">
       <article class="build-item reveal">
-        <h3>AI applications and agents</h3>
-        <p>Software with intelligence inside it: personal agents, tool use, memory, web search and reminders that work as one system.</p>
-        <p class="project-links">Example: My Agent</p>
+        <h3>My Agent</h3>
+        <p>Personal AI assistant with memory, web search and natural-language reminders.</p>
       </article>
       <article class="build-item reveal">
-        <h3>Automation systems</h3>
-        <p>Reports, records and reminders redesigned so repeat work runs reliably without constant manual effort.</p>
-        <p class="project-links">Examples: My Agent, Habit Builder School</p>
+        <h3>Habit Builder School</h3>
+        <p>Daily student reports with clear class-level reporting for teachers.</p>
       </article>
       <article class="build-item reveal">
-        <h3>Business software</h3>
-        <p>Complete management applications for billing, inventory, staff, expenses, invoices, reports and backup.</p>
-        <p class="project-links">Examples: Hotel, Mobile Shop, Furniture Showroom, Fast-Food POS</p>
+        <h3>Hotel Management System</h3>
+        <p>Billing, room operations, licensing and backup in one business system.</p>
       </article>
       <article class="build-item reveal">
-        <h3>Productivity tools</h3>
-        <p>Simple daily-report and tracking systems that turn scattered student activity into visible patterns.</p>
-        <p class="project-links">Example: Habit Builder School</p>
+        <h3>Mobile Shop Management System</h3>
+        <p>IMEI-level inventory, purchases, returns, staff and invoicing.</p>
       </article>
       <article class="build-item reveal">
-        <h3>Generative AI features</h3>
-        <p>Language models used inside products for direct answers, live information and smart assistance.</p>
-        <p class="project-links">Example: My Agent</p>
+        <h3>Fast-Food / POS Management System</h3>
+        <p>Fast counter billing with stock, staff and complete sales history.</p>
       </article>
     </div>
   </div>
@@ -411,7 +408,7 @@ body{overflow-x:clip}
     <div class="about-layout">
       <article class="about-card reveal">
         <p class="card-label">Background</p>
-        <p>I'm a BS Artificial Intelligence student in my 5th semester at the University of Computer Science and Information Technologies, Swat (Kabal). Alongside my degree, I design and build working software — business management systems, productivity tools and AI-agent projects.</p>
+        <p>I'm pursuing BS Artificial Intelligence (Ongoing) at the University of Computer Science and Information Technologies, Swat (Kabal). Alongside my degree, I design and build working software — business management systems, productivity tools and AI-agent projects.</p>
         <ul class="plain-list">
           <li>Current coursework: ANN &amp; Deep Learning, Generative AI, Knowledge Representation, Operating Systems, Digital Image Processing, COA.</li>
           <li>Built projects: My Agent, Habit Builder School, and management systems for hotels, shops, showrooms and fast-food POS.</li>
@@ -489,7 +486,7 @@ body{overflow-x:clip}
         <div class="skill-row"><span class="skill-name">Python</span><p class="skill-copy">Primary language for projects, scripting and AI work.</p></div>
         <div class="skill-row"><span class="skill-name">Machine Learning</span><p class="skill-copy">Models and training concepts through coursework and practice.</p></div>
         <div class="skill-row"><span class="skill-name">Generative AI</span><p class="skill-copy">LLM-powered assistance, summaries and smart features.</p></div>
-        <div class="skill-row"><span class="skill-name">Neural Networks</span><p class="skill-copy">ANN and Deep Learning studied in the current semester.</p></div>
+        <div class="skill-row"><span class="skill-name">Neural Networks</span><p class="skill-copy">ANN and Deep Learning studied through coursework.</p></div>
         <div class="skill-row"><span class="skill-name">Prompt Engineering</span><p class="skill-copy">Directing AI precisely for study, code and products.</p></div>
       </article>
       <article class="skill-group reveal">
@@ -548,6 +545,7 @@ body{overflow-x:clip}
 
 <section class="section" id="projects">
   <div class="wrap">
+    <p class="section-cue">Selected work below.</p>
     <div class="section-head reveal">
       <p class="eyebrow">Projects</p>
       <h2>Real software, built to be used.</h2>
@@ -657,7 +655,7 @@ body{overflow-x:clip}
       <article class="agent-step reveal">
         <span class="agent-number">01</span>
         <h3>Request</h3>
-        <p>The task arrives in plain language, typed or spoken. For example: a meeting tomorrow at five that needs a reminder.</p>
+        <p>The task arrives in plain language, typed or spoken, and the agent turns it into a completed action.</p>
       </article>
       <article class="agent-step reveal">
         <span class="agent-number">02</span>
@@ -682,11 +680,10 @@ body{overflow-x:clip}
     </div>
     <div class="education-card reveal">
       <div class="education-main">
-        <p class="degree-label">Bachelor's degree · in progress</p>
-        <p class="degree">BS Artificial Intelligence</p>
+        <p class="degree-label">Degree</p>
+        <p class="degree">BS Artificial Intelligence (Ongoing)</p>
         <p class="university">University of Computer Science and Information Technologies, Swat (Kabal)</p>
-        <span class="semester">Currently in 5th semester · Fall 2026</span>
-        <p style="margin-top:20px;font-size:.97rem">Current-semester depth includes ANN &amp; Deep Learning, Generative AI, Knowledge Representation &amp; Reasoning, Digital Image Processing, Operating Systems, and Computer Organization &amp; Assembly Language.</p>
+        <p style="margin-top:20px;font-size:.97rem">Coursework includes ANN &amp; Deep Learning, Generative AI, Knowledge Representation &amp; Reasoning, Digital Image Processing, Operating Systems, and Computer Organization &amp; Assembly Language.</p>
       </div>
       <div class="education-side">
         <h3>Relevant academic areas</h3>
@@ -731,24 +728,24 @@ body{overflow-x:clip}
       <p class="lede">Open to learning opportunities, project collaboration and conversations about AI, automation and software.</p>
     </div>
     <div class="contact-grid">
-      <a class="contact-card reveal" href="mailto:noorullah800900@gmail.com">
+      <a class="contact-card reveal" href="mailto:noorullah800900@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5h18A1.5 1.5 0 0 1 22.5 7v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V7A1.5 1.5 0 0 1 3 5.5Zm.6 2.2L12 13.3l8.4-5.6H3.6Z"/></svg>
         <span class="contact-label">Email</span>
-        <span class="contact-value">noorullah800900@gmail.com</span>
       </a>
-      <a class="contact-card reveal" href="https://wa.me/923437426484" target="_blank" rel="noopener">
+      <a class="contact-card reveal" href="https://wa.me/&#57;&#50;&#51;&#52;&#51;&#55;&#52;&#50;&#54;&#52;&#56;&#52;" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.5 2 2.06 6.44 2.06 11.98c0 1.77.46 3.5 1.34 5.02L2 22l5.14-1.35a10 10 0 0 0 4.9 1.25h.01c5.54 0 10.48-4.44 10.48-9.98C22.53 6.44 18.58 2 12.04 2Zm0 18.24a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.05.8.82-2.97-.2-.31a8.25 8.25 0 0 1-1.27-4.44c0-4.57 3.72-8.28 8.3-8.28 2.22 0 4.3.87 5.87 2.44a8.2 8.2 0 0 1 2.43 5.84c0 4.57-3.72 8.26-8.3 8.26Zm4.55-6.2c-.25-.13-1.47-.72-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.8.98-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.24-.74-.45-1.24-1-1.38-1.17-.15-.17-.33-.19-.48-.06-.13.11-.49.48-.94-.01-.35-.31-.87-1.08-.87-1.08s-.48-.81-.48-1.55c0-.74.48-1.09.66-1.24.17-.15.37-.19.5-.19.12 0 .25.02.36.07.11.04.26-.17.38-.3.13-.13.25-.17.34-.17.09 0 .19.02.27.04.09.02.2-.07.31-.17.11-.09.44-.53.58-.72.14-.19.28-.15.38-.09.1.06.17.11.24.17.07.06.11.11.17.19.05.08.09.13.11.21.02.08.02.15-.01.23-.03.08-.13.3-.18.4-.06.11-.12.13-.2.21-.08.08-.17.13-.24.2-.08.06-.1.13-.05.22.06.09.26.42.55.68.38.34.7.45.8.51.1.06.16.04.22-.02.07-.06.3-.34.38-.46.08-.11.16-.09.23-.06.06.03.39.19.92.6.34.3.56.65.64.75.08.11.09.2.02.33-.07.13-.25.57-.33.7-.08.13-.17.15-.24.1Z"/></svg>
         <span class="contact-label">WhatsApp</span>
-        <span class="contact-value">0343 7426484 — usually the fastest reply</span>
       </a>
-      <a class="contact-card reveal" href="https://www.linkedin.com/in/noor-ullah-181058257?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">
+      <a class="contact-card reveal" href="https://www.linkedin.com/in/noor-ullah-181058257?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.05c.53-.9 1.83-1.85 3.77-1.85 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.63 0-1.88 1.28-1.88 2.6V21h-4V9.75Z"/></svg>
         <span class="contact-label">LinkedIn</span>
-        <span class="contact-value">Connect with me professionally</span>
       </a>
-      <a class="contact-card reveal" href="https://github.com/NoorullahDev" target="_blank" rel="noopener">
+      <a class="contact-card reveal" href="https://github.com/NoorullahDev" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.72.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.58 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.34-2.63 5.3-5.14 5.57.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
         <span class="contact-label">GitHub</span>
-        <span class="contact-value">github.com/NoorullahDev — Student-OS, Gym App &amp; more</span>
       </a>
     </div>
-    <p class="contact-note">Based in Swat, Khyber Pakhtunkhwa, Pakistan · BS Artificial Intelligence, 5th semester, UCSIT Swat (Kabal)</p>
+    <p class="contact-note">Based in Swat, Khyber Pakhtunkhwa, Pakistan · BS Artificial Intelligence, UCSIT Swat</p>
   </div>
 </section>
 </main>
@@ -818,40 +815,19 @@ body{overflow-x:clip}
   setTimeout(function () { items.forEach(reveal); }, 2600);
 
   var roles = ['AI Engineer', 'Software Developer', 'Automation Builder', 'AI Agent Developer'];
-  var typer = document.getElementById('typer');
-  var roleRest = document.getElementById('roleRest');
-  var ri = 0;
-  var ci = roles[0].length;
-  var deleting = false;
+  var roleText = document.getElementById('roleText');
+  var roleIndex = 0;
 
-  function renderRoles() {
-    typer.textContent = roles[ri].slice(0, ci);
-    roleRest.textContent = roles.slice(ri + 1).map(function (role) { return ' · ' + role; }).join('');
+  function rotateRole() {
+    roleText.classList.add('is-changing');
+    setTimeout(function () {
+      roleIndex = (roleIndex + 1) % roles.length;
+      roleText.textContent = roles[roleIndex];
+      roleText.classList.remove('is-changing');
+    }, 300);
   }
 
-  function tick() {
-    var word = roles[ri];
-    if (!deleting) {
-      ci++;
-      if (ci >= word.length) {
-        ci = word.length;
-        deleting = true;
-        return setTimeout(tick, 1700);
-      }
-    } else {
-      ci--;
-      if (ci <= 0) {
-        ci = 0;
-        deleting = false;
-        ri = (ri + 1) % roles.length;
-      }
-    }
-    renderRoles();
-    setTimeout(tick, deleting ? 38 : 75);
-  }
-
-  renderRoles();
-  if (!reduceMotion) setTimeout(tick, 1900);
+  if (roleText && !reduceMotion) setInterval(rotateRole, 2400);
 
   var frame = document.getElementById('portraitFrame');
   var card = document.getElementById('portraitCard');
@@ -898,7 +874,7 @@ body{overflow-x:clip}
   }
 
   var FLOW = [
-    { ic: '✋', t: 'Manual Process', short: 'A person repeats the same steps by hand — slow, tiring, error-prone.', detail: 'Example: a teacher collecting a daily report from every student, one message at a time, every single day.' },
+    { ic: '✋', t: 'Manual Process', short: 'A person repeats the same steps by hand — slow, tiring, error-prone.', detail: 'A teacher collects a daily report from every student, one message at a time, every single day.' },
     { ic: '🧠', t: 'AI Understanding', short: 'AI reads the input and understands what it means — and what “done” looks like.', detail: 'Natural language, messy formats, missing pieces: the AI interprets the work before anyone acts on it.' },
     { ic: '🔀', t: 'Decision', short: 'The system decides the next step — what to do, with which tool, in what order.', detail: 'Reasoning plus rules: if this, then that. When facts are missing, search or ask first — never guess.' },
     { ic: '⚙️', t: 'Automation', short: 'The workflow executes itself — records update, reminders fire, reports generate.', detail: 'No copy-paste, no forgotten steps. The same quality, every single time, without manual effort.' },
