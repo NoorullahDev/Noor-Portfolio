@@ -66,7 +66,7 @@ p{margin:0}
 .hero-grid{display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .hero-grid>.portrait-zone{margin:28px 0 6px;align-self:center}
 .role-line{display:flex;align-items:center;height:2.2em;color:var(--ink);font-weight:650;font-size:1.05rem;margin-top:16px;white-space:nowrap}
-.role-swap{display:inline-block;opacity:1;transition:opacity .3s ease}
+.role-swap{display:inline-flex;align-items:center;flex:none;width:12.5em;margin-left:.3em;opacity:1;transition:opacity .3s ease}
 .role-swap.is-changing{opacity:0}
 .intro{margin-top:20px;max-width:650px;font-size:1.05rem}
 .intro-build{margin-top:8px}
@@ -144,7 +144,7 @@ p{margin:0}
 .agent-step h3{margin-top:8px}
 .agent-step p{margin-top:8px;color:var(--body);font-size:.93rem}
 .agent-note{margin-top:24px;color:var(--body);max-width:760px}
-.education-card{display:grid;grid-template-columns:1.2fr .8fr;width:100%;min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.education-card{display:grid;grid-template-columns:1fr;width:100%;min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
 .education-main{padding:32px;min-width:0}
 .education-side{padding:32px;background:var(--bg-soft);border-left:1px solid var(--line);min-width:0}
 .degree-label{color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -206,7 +206,7 @@ p{margin:0}
 
 html{scroll-behavior:smooth}
 body{overflow-x:clip}
-.cursor{display:inline-block;width:8px;height:1em;background:var(--blue);vertical-align:-.14em;margin-left:4px;animation:blink 1s steps(1) infinite}
+.cursor{display:inline-block;flex:none;width:8px;height:1em;background:var(--blue);vertical-align:-.14em;margin-left:4px;animation:blink 1s steps(1) infinite}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in,.reveal.is-visible{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}
@@ -406,7 +406,6 @@ body{overflow-x:clip}
         <p class="card-label">Background</p>
         <p>I'm pursuing BS Artificial Intelligence (Ongoing) at the University of Computer Science and Information Technologies, Swat (Kabal). Alongside my degree, I design and build working software — business management systems, productivity tools and AI-agent projects.</p>
         <ul class="plain-list">
-          <li>Current coursework: ANN &amp; Deep Learning, Generative AI, Knowledge Representation, Operating Systems, Digital Image Processing, COA.</li>
           <li>Built projects: My Agent, Habit Builder School, and management systems for hotels, shops, showrooms and fast-food POS.</li>
         </ul>
       </article>
@@ -414,7 +413,7 @@ body{overflow-x:clip}
         <p class="card-label">Currently developing</p>
         <ul class="plain-list">
           <li>AI agents, personal agents and voice-agent concepts</li>
-          <li>Machine Learning and Deep Learning through coursework and practice</li>
+          <li>Machine Learning through practice</li>
           <li>Automation of real-world workflows with AI</li>
           <li>Product development and UI-oriented software design</li>
         </ul>
@@ -480,9 +479,9 @@ body{overflow-x:clip}
       <article class="skill-group reveal">
         <h3>Programming and AI</h3>
         <div class="skill-row"><span class="skill-name">Python</span><p class="skill-copy">Primary language for projects, scripting and AI work.</p></div>
-        <div class="skill-row"><span class="skill-name">Machine Learning</span><p class="skill-copy">Models and training concepts through coursework and practice.</p></div>
-        <div class="skill-row"><span class="skill-name">Generative AI</span><p class="skill-copy">LLM-powered assistance, summaries and smart features.</p></div>
-        <div class="skill-row"><span class="skill-name">Neural Networks</span><p class="skill-copy">ANN and Deep Learning studied through coursework.</p></div>
+        <div class="skill-row"><span class="skill-name">Machine Learning</span><p class="skill-copy">Models and training concepts through practice.</p></div>
+        <div class="skill-row"><span class="skill-name">LLM Features</span><p class="skill-copy">LLM-powered assistance, summaries and smart features.</p></div>
+        <div class="skill-row"><span class="skill-name">Neural Networks</span><p class="skill-copy">Network models studied and applied in practice.</p></div>
         <div class="skill-row"><span class="skill-name">Prompt Engineering</span><p class="skill-copy">Directing AI precisely for study, code and products.</p></div>
       </article>
       <article class="skill-group reveal">
@@ -499,10 +498,10 @@ body{overflow-x:clip}
         <div class="skill-row"><span class="skill-name">Business Applications</span><p class="skill-copy">Management software for hotels, shops, showrooms and POS.</p></div>
       </article>
       <article class="skill-group reveal">
-        <h3>Data and coursework</h3>
+        <h3>Data and tools</h3>
         <div class="skill-row"><span class="skill-name">NumPy</span><p class="skill-copy">Numerical computing for ML and image-processing work.</p></div>
         <div class="skill-row"><span class="skill-name">Pandas</span><p class="skill-copy">Cleaning and analysing datasets.</p></div>
-        <div class="skill-row"><span class="skill-name">Matplotlib</span><p class="skill-copy">Charts for coursework results and reports.</p></div>
+        <div class="skill-row"><span class="skill-name">Matplotlib</span><p class="skill-copy">Charts for results and reports.</p></div>
       </article>
     </div>
   </div>
@@ -520,7 +519,7 @@ body{overflow-x:clip}
         <li><span class="num">01</span><span><strong>AI Agents and Personal Agents</strong><br>Assistants that remember, reason and act — like My Agent on my own devices.</span></li>
         <li><span class="num">02</span><span><strong>Workflow Automation</strong><br>Reports, records and reminders turned into reliable automatic flows.</span></li>
         <li><span class="num">03</span><span><strong>Voice-Agent Concepts</strong><br>Exploring spoken tasks that lead to completed work.</span></li>
-        <li><span class="num">04</span><span><strong>Generative AI Applications</strong><br>Using modern models inside products for summaries, answers and assistance.</span></li>
+        <li><span class="num">04</span><span><strong>AI Applications</strong><br>Using modern models inside products for summaries, answers and assistance.</span></li>
         <li><span class="num">05</span><span><strong>Productivity Automation</strong><br>Habit tracking, daily reports and study systems that support consistency.</span></li>
       </ol>
       <div class="process reveal">
@@ -679,18 +678,6 @@ body{overflow-x:clip}
         <p class="degree-label">Degree</p>
         <p class="degree">BS Artificial Intelligence (Ongoing)</p>
         <p class="university">University of Computer Science and Information Technologies, Swat (Kabal)</p>
-        <p style="margin-top:20px;font-size:.97rem">Coursework includes ANN &amp; Deep Learning, Generative AI, Knowledge Representation &amp; Reasoning, Digital Image Processing, Operating Systems, and Computer Organization &amp; Assembly Language.</p>
-      </div>
-      <div class="education-side">
-        <h3>Relevant academic areas</h3>
-        <ul class="plain-list">
-          <li>Artificial Intelligence</li>
-          <li>Machine Learning</li>
-          <li>Computer Networks</li>
-          <li>Probability &amp; Statistics</li>
-          <li>Discrete Structures</li>
-          <li>Software / Technical Communication</li>
-        </ul>
       </div>
     </div>
   </div>
